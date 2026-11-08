@@ -94,6 +94,36 @@ jobs:
       - name: Build
         run: cabal --project-file=cabal.project.ci build all
 
+      - name: Check issue #1 interpreted witness
+        if: matrix.ghc-version != '9.10'
+        run: |
+          output=$(runghc --ghc-arg=-isrc test/harpie-bug-issue1.hs)
+          printf '%s\n' "$output"
+          test "$output" = '[1,4]'
+
+      - name: Reproduce issue #1 on GHC 9.10 (expected failure)
+        if: matrix.ghc-version == '9.10'
+        run: |
+          reproduced=0
+          for run in {1..10}; do
+            set +e
+            output=$(runghc --ghc-arg=-isrc test/harpie-bug-issue1.hs 2>&1)
+            status=$?
+            set -e
+            printf 'run %s: exit=%s output=%s\n' "$run" "$status" "$output"
+            if { [ "$status" -eq 0 ] && [ "$output" = '[0,1]' ]; } ||
+              [ "$status" -eq 139 ] || [ "$status" -eq 138 ] || [ "$status" -eq 135 ]; then
+              reproduced=1
+            elif [ "$status" -ne 0 ] || [ "$output" != '[1,4]' ]; then
+              echo 'Unexpected failure; this is not the recorded issue #1 shape.'
+              exit 1
+            fi
+          done
+          if [ "$reproduced" -eq 0 ]; then
+            echo 'Issue #1 did not reproduce; review the wontfix record.'
+            exit 1
+          fi
+
       - name: Check cabal file
         run: cabal check
 

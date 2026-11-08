@@ -18,6 +18,13 @@ Haskell array programming, interface and environment (harpie).
 
 The library is experimental and educational (at least for the authors) and likely to remain so. Collaboration is most welcome.
 
+Known issue: GHC 9.10.3 interpretation
+===
+
+[Issue #1](https://github.com/tonyday567/harpie/issues/1) is **wontfix**. With GHC 9.10.3, loading Harpie's source modules directly in GHCi or through `runghc -isrc` can return `[0,1]` instead of `[1,4]` for the issue's `F.indexes` example, or terminate with SIGSEGV or SIGBUS. The compiled control and all tested GHC 9.14.1 lanes return `[1,4]`. No Harpie source workaround is planned; use compiled Harpie or GHC 9.14.1 for this interpreted workflow.
+
+The CI witness is `test/harpie-bug-issue1.hs`. The 9.10 lane runs it ten times in fresh interpreted processes and expects at least one wrong or crashing result; an all-correct run fails the witness so this wontfix decision is reviewed. The other compiler lanes require the exact result `[1,4]`.
+
 Usage
 ===
 
