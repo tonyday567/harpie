@@ -1,3 +1,9 @@
+0.3.1.0
+=======
+
+- Added `Harpie.Fixed.Field` with dense Cholesky, inversion, LU and Householder
+  operations, together with the `MatField` multiplicative wrapper.
+
 0.3.0.0
 =======
 

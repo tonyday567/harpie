@@ -1,6 +1,6 @@
 cabal-version: 3.0
 name: harpie
-version: 0.3.0.0
+version: 0.3.1.0
 license: BSD-3-Clause
 license-file: LICENSE
 copyright: Tony Day (c) 2016-2024
@@ -179,6 +179,7 @@ library
     Harpie.Array.Storable
     Harpie.Array.Unboxed
     Harpie.Fixed
+    Harpie.Fixed.Field
     Harpie.Fixed.Generic
     Harpie.Fixed.Storable
     Harpie.Fixed.Unboxed
@@ -191,6 +192,7 @@ library
     -m Harpie.Array.Storable
     -m Harpie.Array.Unboxed
     -m Harpie.Fixed
+    -m Harpie.Fixed.Field
     -m Harpie.Fixed.Generic
     -m Harpie.Fixed.Storable
     -m Harpie.Fixed.Unboxed
