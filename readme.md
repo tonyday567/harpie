@@ -1,6 +1,10 @@
 numhask-array
 ===
 
+> **Deprecated:** Harpie has been renamed
+> [`numhask-array`](https://github.com/tonyday567/numhask-array). The `harpie`
+> library and this repository are deprecated in favour of `numhask-array`.
+
 [![Hackage](https://img.shields.io/hackage/v/numhask-array.svg)](https://hackage.haskell.org/package/numhask-array)
 [![Build Status](https://github.com/tonyday567/numhask-array/workflows/build/badge.svg)](https://github.com/tonyday567/numhask-array/actions) <img src="https://static.wikia.nocookie.net/monster/images/2/28/Harpy.jpg" alt="numhask-array" width="100"/>
 
