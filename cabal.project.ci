@@ -1,5 +1,5 @@
 packages:
-  harpie.cabal
+  numhask-array.cabal
 
 source-repository-package
   type: git

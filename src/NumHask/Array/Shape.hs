@@ -8,7 +8,7 @@
 {-# LANGUAGE ViewPatterns #-}
 
 -- | Functions for manipulating shape. The module tends to supply equivalent functionality at type-level and value-level with functions of the same name (except for capitalization).
-module Harpie.Shape
+module NumHask.Array.Shape
   ( -- * Type-level Nat
     SNat,
     pattern SNat,
@@ -248,7 +248,7 @@ import Prelude as P hiding (minimum)
 -- >>> import Fcf
 -- >>> import GHC.Exts ()
 -- >>> import Data.Vector.Unboxed qualified as VU
--- >>> import Harpie.Shape as S
+-- >>> import NumHask.Array.Shape as S
 
 -- | Get the value of a type level Nat.
 -- Use with explicit type application
@@ -2245,7 +2245,7 @@ indexWindows r ds = VU.zipWith (+) (VU.take r ds) (VU.take r (VU.drop r ds)) VU.
 
 -- | Index into windows of an expanded windowed array, given a rank of the windows.
 --
--- This is the schedule morphism that backs 'Harpie.Fixed.windows': it fuses the
+-- This is the schedule morphism that backs 'NumHask.Array.Fixed.windows': it fuses the
 -- outer window-position index with the inner window-offset index into a single
 -- index into the original array.
 --

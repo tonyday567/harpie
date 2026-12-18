@@ -1,12 +1,12 @@
--- | Bridge between 'Harpie' arrays and 'hmatrix' for rank-2 arrays.
+-- | Bridge between 'NumHask.Array' arrays and 'hmatrix' for rank-2 arrays.
 --
 -- This module provides a fast path for matrix multiplication (and future
 -- dense linear algebra) by converting rank-2 arrays to 'hmatrix'
 -- 'Matrix Double' values, calling BLAS, and converting back.
 --
--- The goal is to keep harpie's N-dimensional API while making rank-2
+-- The goal is to keep numhask-array's N-dimensional API while making rank-2
 -- operations competitive with hand-written 'hmatrix' code.
-module Harpie.Hmatrix
+module NumHask.Array.Hmatrix
   ( -- * Dynamic storable arrays
     toMatrix,
     fromMatrix,
@@ -22,10 +22,10 @@ import Data.Proxy (Proxy (..))
 import Data.Vector.Storable qualified as VS
 import Data.Vector.Unboxed qualified as VU
 import GHC.TypeNats (KnownNat, natVal)
-import Harpie.Array.Storable (Array)
-import Harpie.Array.Storable qualified as AS
-import Harpie.Fixed.Generic qualified as FG
-import Harpie.Fixed.Storable qualified as FS
+import NumHask.Array.Fixed.Generic qualified as FG
+import NumHask.Array.Fixed.Storable qualified as FS
+import NumHask.Array.Storable (Array)
+import NumHask.Array.Storable qualified as AS
 import Numeric.LinearAlgebra
   ( Matrix,
     cols,
@@ -58,7 +58,7 @@ fromMatrix m =
 -- | Matrix multiplication with a BLAS fast path for rank-2 dynamic operands.
 --
 -- If both arguments are rank 2, this calls 'hmatrix' @(<>)@.  Otherwise it
--- falls back to the generic harpie 'mult'.
+-- falls back to the generic numhask-array 'mult'.
 multM :: Array Double -> Array Double -> Array Double
 multM a b =
   case (toMatrix a, toMatrix b) of

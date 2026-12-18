@@ -9,10 +9,10 @@
 --
 -- This module provides Cholesky decomposition, triangular-matrix inversion,
 -- square-matrix inversion, LU decomposition and Householder reflection for
--- 'Harpie.Fixed.Array' matrices. All operations are expressed in NumHask
+-- 'NumHask.Array.Fixed.Array' matrices. All operations are expressed in NumHask
 -- algebraic classes rather than GHC's 'Num'/'Floating' hierarchy, so they work
 -- for any scalar that satisfies the required field structure.
-module Harpie.Fixed.Field
+module NumHask.Array.Fixed.Field
   ( -- * Square matrix alias
     MatrixM,
 
@@ -32,14 +32,14 @@ where
 import Data.List (maximumBy)
 import Data.Ord (comparing)
 import GHC.TypeNats (KnownNat)
-import Harpie.Fixed (Array, Matrix)
-import Harpie.Fixed qualified as F
-import Harpie.Shape (KnownNats)
-import Harpie.Shape qualified as S
 import NumHask.Algebra.Additive (Additive (..), sum)
 import NumHask.Algebra.Field (ExpField (..))
 import NumHask.Algebra.Metric (Absolute, abs, signum)
 import NumHask.Algebra.Multiplicative (Divisive (..), Multiplicative (..))
+import NumHask.Array.Fixed (Array, Matrix)
+import NumHask.Array.Fixed qualified as F
+import NumHask.Array.Shape (KnownNats)
+import NumHask.Array.Shape qualified as S
 import NumHask.Prelude hiding (sum)
 
 -- $setup
@@ -48,9 +48,9 @@ import NumHask.Prelude hiding (sum)
 -- >>> :set -XTypeApplications
 -- >>> :m -Prelude
 -- >>> import Prelude
--- >>> import Harpie.Fixed qualified as F
+-- >>> import NumHask.Array.Fixed qualified as F
 -- >>> import Prettyprinter hiding (dot, fill)
--- >>> import Harpie.Fixed.Field
+-- >>> import NumHask.Array.Fixed.Field
 
 -- | A square matrix of statically-known size.
 type MatrixM n a = Matrix n n a

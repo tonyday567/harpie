@@ -1,5 +1,5 @@
 cabal-version: 3.0
-name: harpie
+name: numhask-array
 version: 0.3.1.0
 license: BSD-3-Clause
 license-file: LICENSE
@@ -7,8 +7,8 @@ copyright: Tony Day (c) 2016-2024
 category: math
 author: Tony Day
 maintainer: tonyday567@gmail.com
-homepage: https://github.com/tonyday567/harpie#readme
-bug-reports: https://github.com/tonyday567/harpie/issues
+homepage: https://github.com/tonyday567/numhask-array#readme
+bug-reports: https://github.com/tonyday567/numhask-array/issues
 synopsis: Haskell array programming.
 description:
   This package provides Haskell array programming, interface and environment.
@@ -17,9 +17,9 @@ description:
 
   == Usage
 
-  >>> import Harpie.Fixed qualified as F
-  >>> import Harpie.Shape qualified as S
-  >>> import Harpie.Array qualified as A
+  >>> import NumHask.Array.Fixed qualified as F
+  >>> import NumHask.Array.Shape qualified as S
+  >>> import NumHask.Array qualified as A
 
   >>> a = F.range @[2,3,4]
   >>> F.shape a
@@ -55,7 +55,7 @@ extra-doc-files:
 
 flag hmatrix
   description:
-    Enable the Harpie.Hmatrix BLAS bridge. This requires LAPACK/BLAS
+    Enable the NumHask.Array.Hmatrix BLAS bridge. This requires LAPACK/BLAS
     system libraries.
 
   manual: True
@@ -63,7 +63,7 @@ flag hmatrix
 
 source-repository head
   type: git
-  location: https://github.com/tonyday567/harpie
+  location: https://github.com/tonyday567/numhask-array
 
 common ghc-options-stanza
   ghc-options:
@@ -172,32 +172,32 @@ library
       hmatrix >=0.20 && <0.22
 
     exposed-modules:
-      Harpie.Hmatrix
+      NumHask.Array.Hmatrix
   exposed-modules:
-    Harpie.Array
-    Harpie.Array.Generic
-    Harpie.Array.Storable
-    Harpie.Array.Unboxed
-    Harpie.Fixed
-    Harpie.Fixed.Field
-    Harpie.Fixed.Generic
-    Harpie.Fixed.Storable
-    Harpie.Fixed.Unboxed
-    Harpie.Shape
-    Harpie.Sort
+    NumHask.Array
+    NumHask.Array.Fixed
+    NumHask.Array.Fixed.Field
+    NumHask.Array.Fixed.Generic
+    NumHask.Array.Fixed.Storable
+    NumHask.Array.Fixed.Unboxed
+    NumHask.Array.Generic
+    NumHask.Array.Shape
+    NumHask.Array.Sort
+    NumHask.Array.Storable
+    NumHask.Array.Unboxed
 
   x-docspec-options:
-    -m Harpie.Array
-    -m Harpie.Array.Generic
-    -m Harpie.Array.Storable
-    -m Harpie.Array.Unboxed
-    -m Harpie.Fixed
-    -m Harpie.Fixed.Field
-    -m Harpie.Fixed.Generic
-    -m Harpie.Fixed.Storable
-    -m Harpie.Fixed.Unboxed
-    -m Harpie.Shape
-    -m Harpie.Sort
+    -m NumHask.Array
+    -m NumHask.Array.Generic
+    -m NumHask.Array.Storable
+    -m NumHask.Array.Unboxed
+    -m NumHask.Array.Fixed
+    -m NumHask.Array.Fixed.Field
+    -m NumHask.Array.Fixed.Generic
+    -m NumHask.Array.Fixed.Storable
+    -m NumHask.Array.Fixed.Unboxed
+    -m NumHask.Array.Shape
+    -m NumHask.Array.Sort
 
 common ghc-options-exe-stanza
   ghc-options:

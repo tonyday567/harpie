@@ -1,4 +1,4 @@
-# Harpie Index Plumbing: List-Allocation Bottleneck
+# NumHask.Array Index Plumbing: List-Allocation Bottleneck
 
 **Severity:** Critical — blocks all LLM-scale linear algebra.
 
@@ -6,7 +6,7 @@
 
 ## Problem
 
-`flatten` and `shapen` in `Harpie.Shape` allocate cons-cell lists on every
+`flatten` and `shapen` in `NumHask.Array.Shape` allocate cons-cell lists on every
 array index access. For `tabulate`/`backpermute` arrays (used by `mult`,
 `contract`, `expand`, `transpose`, etc.), this turns every element access
 into a list-allocation storm.
@@ -31,7 +31,7 @@ Extrapolated to 1024×768 (GPT-2 single-head attention):
 ### Root cause
 
 ```haskell
--- Harpie/Shape.hs
+-- NumHask.Array/Shape.hs
 flatten :: [Int] -> [Int] -> Int
 flatten ns xs = sum $ zipWith (*) xs (drop 1 $ scanr (*) 1 ns)
 -- Allocates: scanr list (rank+1 cells), drop list (rank cells),
@@ -46,7 +46,7 @@ shapen ns x =
 These are called on every `V.!` into a `tabulate`/`backpermute` array:
 
 ```haskell
--- Harpie/Array.hs
+-- NumHask.Array/Array.hs
 index (UnsafeArray s v) i = V.unsafeIndex v (flatten s i)
 --                                          ^^^^^^^ allocates
 tabulate ds f = UnsafeArray ds (V.generate (product ds) (f . shapen ds))
@@ -55,7 +55,7 @@ tabulate ds f = UnsafeArray ds (V.generate (product ds) (f . shapen ds))
 
 ### Why it's structural
 
-`tabulate` and `backpermute` are the foundation of harpie's lazy array
+`tabulate` and `backpermute` are the foundation of numhask-array's lazy array
 machinery. Every `mult`, `contract`, `expand`, `transpose`, `reshape`,
 `select`, `take`, `drop` goes through them. The list allocation is
 unavoidable with the current `[Int]`-based shape representation.
@@ -117,10 +117,10 @@ directly where possible.
 ## Workaround
 
 For circuits-llm, use hmatrix (BLAS-backed dense matrices) for the
-attention linear algebra. Harpie Arrays remain for BPE and other
+attention linear algebra. NumHask.Array Arrays remain for BPE and other
 non-matmul operations.
 
 ## Files to modify
 
-- `src/Harpie/Shape.hs` — `flatten`, `shapen`
-- `src/Harpie/Array.hs` — `index` on `tabulate`/`backpermute`, `Array` data type
+- `src/NumHask.Array/Shape.hs` — `flatten`, `shapen`
+- `src/NumHask.Array/Array.hs` — `index` on `tabulate`/`backpermute`, `Array` data type

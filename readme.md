@@ -1,12 +1,12 @@
-harpie
+numhask-array
 ===
 
-[![Hackage](https://img.shields.io/hackage/v/harpie.svg)](https://hackage.haskell.org/package/harpie)
-[![Build Status](https://github.com/tonyday567/harpie/workflows/build/badge.svg)](https://github.com/tonyday567/harpie/actions) <img src="https://static.wikia.nocookie.net/monster/images/2/28/Harpy.jpg" alt="harpie" width="100"/>
+[![Hackage](https://img.shields.io/hackage/v/numhask-array.svg)](https://hackage.haskell.org/package/numhask-array)
+[![Build Status](https://github.com/tonyday567/numhask-array/workflows/build/badge.svg)](https://github.com/tonyday567/numhask-array/actions) <img src="https://static.wikia.nocookie.net/monster/images/2/28/Harpy.jpg" alt="numhask-array" width="100"/>
 
-Haskell array programming, interface and environment (harpie).
+Haskell array programming, interface and environment (numhask-array).
 
-**harpie** is an array programming library written in Haskell. Features include:
+**numhask-array** is an array programming library written in Haskell. Features include:
 
 - **Rank polymorphism:** vectors, matrices, tensors and scalars all use the same API and functions and combine naturally, as the math gods intend.
 
@@ -21,9 +21,9 @@ The library is experimental and educational (at least for the authors) and likel
 Known issue: GHC 9.10.3 interpretation
 ===
 
-[Issue #1](https://github.com/tonyday567/harpie/issues/1) is **wontfix**. With GHC 9.10.3, loading Harpie's source modules directly in GHCi or through `runghc -isrc` can return `[0,1]` instead of `[1,4]` for the issue's `F.indexes` example, or terminate with SIGSEGV or SIGBUS. The compiled control and all tested GHC 9.14.1 lanes return `[1,4]`. No Harpie source workaround is planned; use compiled Harpie or GHC 9.14.1 for this interpreted workflow.
+[Issue #1](https://github.com/tonyday567/numhask-array/issues/1) is **wontfix**. With GHC 9.10.3, loading NumHask.Array's source modules directly in GHCi or through `runghc -isrc` can return `[0,1]` instead of `[1,4]` for the issue's `F.indexes` example, or terminate with SIGSEGV or SIGBUS. The compiled control and all tested GHC 9.14.1 lanes return `[1,4]`. No NumHask.Array source workaround is planned; use compiled NumHask.Array or GHC 9.14.1 for this interpreted workflow.
 
-The CI witness is `test/harpie-bug-issue1.hs`. The 9.10 lane runs it ten times in fresh interpreted processes and expects at least one wrong or crashing result; an all-correct run fails the witness so this wontfix decision is reviewed. The other compiler lanes require the exact result `[1,4]`.
+The CI witness is `test/numhask-array-bug-issue1.hs`. The 9.10 lane runs it ten times in fresh interpreted processes and expects at least one wrong or crashing result; an all-correct run fails the witness so this wontfix decision is reviewed. The other compiler lanes require the exact result `[1,4]`.
 
 Usage
 ===
@@ -31,9 +31,9 @@ Usage
 Naming conventions clash with the prelude and with each other, so importing should be qualified.
 
 ``` haskell
-import qualified Harpie.Array as A
-import qualified Harpie.Shape as S
-import qualified Harpie.Fixed as F
+import qualified NumHask.Array as A
+import qualified NumHask.Array.Shape as S
+import qualified NumHask.Array.Fixed as F
 
 -- >>> a = F.range @[2,3,4]
 -- >>> F.shape a
@@ -72,19 +72,19 @@ Consistency of type- and value- level list algorithms.
 
 The library is an attempt to provide a consistent approach to array programming whether or not array shape is held and computed at value-level or at type-level. 
 
-The Harpie.Shape module contains common list algorithms for value-level shapes (ie Int list operatorions) and type-level shapes (a type-level Nat list operations) that is as close to the same as possible. They cannot be identical because type and value programming in Haskell are very different languages. The [first-class-families](https://hackage.haskell.org/package/first-class-families) library was used to achieve this.
+The NumHask.Array.Shape module contains common list algorithms for value-level shapes (ie Int list operatorions) and type-level shapes (a type-level Nat list operations) that is as close to the same as possible. They cannot be identical because type and value programming in Haskell are very different languages. The [first-class-families](https://hackage.haskell.org/package/first-class-families) library was used to achieve this.
 
 Is it safe?
 ---
 
-Harpie.Fixed arrays sit at around level 4.5 in [Justin Le's type safety heirarchy](https://blog.jle.im/entry/levels-of-type-safety-haskell-lists.html). They are designed with **static** type-safety in mind; a run-time error in shape or index computation is a bug. Typed shape information, however, is modelled on GHC.TypeNats with Nat and thus [Nat] being opaque types rather than inductively-structured. This makes compiler KnownNat and KnownNats discovery and proof witnessing problematic.
+NumHask.Array.Fixed arrays sit at around level 4.5 in [Justin Le's type safety heirarchy](https://blog.jle.im/entry/levels-of-type-safety-haskell-lists.html). They are designed with **static** type-safety in mind; a run-time error in shape or index computation is a bug. Typed shape information, however, is modelled on GHC.TypeNats with Nat and thus [Nat] being opaque types rather than inductively-structured. This makes compiler KnownNat and KnownNats discovery and proof witnessing problematic.
 
 Instead of dependently-typed approaches, the library leans into switching from fixed to untyped shape representation if shape is not known at runtime. 
 
 Is it fast?
 ---
 
-Maybe. Does [vector](https://hackage.haskell.org/package/vector) streaming lead to efficient code? If it does then harpie should be able to access this efficiency.
+Maybe. Does [vector](https://hackage.haskell.org/package/vector) streaming lead to efficient code? If it does then numhask-array should be able to access this efficiency.
 
 If you have a bunch of continguous data in need of strictly simple array processing then there are plenty of faster array programming options out there, in Haskell and elsewhere. If you need close-to-the-metal performance, try:
 
@@ -97,15 +97,15 @@ If you have a bunch of continguous data in need of strictly simple array process
 backpermute
 ---
 
-As computational complexity increases, either in array programmimg or in connectivity to other problem domains, harpie performance is (one-day) expected to come into her own. Backpermute fusion is the secret sauce.
+As computational complexity increases, either in array programmimg or in connectivity to other problem domains, numhask-array performance is (one-day) expected to come into her own. Backpermute fusion is the secret sauce.
 
-A canonical backpermute function is detailed in [Regular, Shape-polymorphic, Parallel Arrays in Haskell](https://benl.ouroborus.net/papers/2010-rarrays/repa-icfp2010.pdf) and would be implemented in harpie as:
+A canonical backpermute function is detailed in [Regular, Shape-polymorphic, Parallel Arrays in Haskell](https://benl.ouroborus.net/papers/2010-rarrays/repa-icfp2010.pdf) and would be implemented in numhask-array as:
 
 > repa_backpermute f a = tabulate (f (shape a)) (index a . f)
 
-The harpie backpermute splits the function application into two parts, the macro-shape change and the pre-indexing operation:
+The numhask-array backpermute splits the function application into two parts, the macro-shape change and the pre-indexing operation:
 
-> harpie_backpermute f g a = tabulate (f (shape a)) (index a . g)
+> numhask_array_backpermute f g a = tabulate (f (shape a)) (index a . g)
 
 This, more general specification, should (one-day) allow more opportunities for the fusion rule to kick in:
 
@@ -114,7 +114,7 @@ This, more general specification, should (one-day) allow more opportunities for 
 Categorical completeness
 ---
 
-harpie's shape operators are not an arbitrary bag of utilities. They are the structure maps of the free symmetric monoidal category with finite biproducts over finite index sets:
+numhask-array's shape operators are not an arbitrary bag of utilities. They are the structure maps of the free symmetric monoidal category with finite biproducts over finite index sets:
 
 - `insertDim` is the diagonal / broadcast `A → A^k`.
 - `deleteDim` is the discard / counit `A → I`.
@@ -123,12 +123,12 @@ harpie's shape operators are not an arbitrary bag of utilities. They are the str
 - `reorder`, `transpose`, `rotate` and `reverse` are the free-SMC braidings and affine reflections.
 - `flatten` / `shapen` / `stridesOf` are the affine indexing maps.
 
-Together these generate the deterministic array-shape core of APL, J, BQN and Uiua. harpie already implements Uiua's shape verbs in `~/haskell/huihua/`; see `loom/harpie-shape-census.md` for the full dictionary and `loom/harpie-circuit-census.md` for the array-level contraction story.
+Together these generate the deterministic array-shape core of APL, J, BQN and Uiua. numhask-array already implements Uiua's shape verbs in `~/haskell/huihua/`; see `loom/numhask-array-shape-census.md` for the full dictionary and `loom/numhask-array-circuit-census.md` for the array-level contraction story.
 
 Type Ugliness
 ===
 
-Harpies are monstrous beasties, fierce but not conventional or conventionally attractive:
+NumHask arrays are monstrous beasties, fierce but not conventional or conventionally attractive:
 
 - type errors and information quickly explode in complexity and types can run to hundreds of lines. It's quite ugly.
 

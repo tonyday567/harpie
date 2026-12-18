@@ -1,5 +1,5 @@
 packages:
-  harpie.cabal
+  numhask-array.cabal
   ../numhask/numhask.cabal
 
 write-ghc-environment-files: always

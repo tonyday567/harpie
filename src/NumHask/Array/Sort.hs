@@ -1,5 +1,5 @@
 -- | 'Vector' sort routines.
-module Harpie.Sort
+module NumHask.Array.Sort
   ( sortV,
     sortByV,
     orderV,
@@ -16,7 +16,7 @@ import Prelude
 
 -- $setup
 -- >>> :m -Prelude
--- >>> import Harpie.Sort
+-- >>> import NumHask.Array.Sort
 -- >>> import Data.Vector qualified as V
 -- >>> import Data.Ord (Down (..))
 -- >>> import Prelude (Int)

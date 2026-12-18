@@ -97,7 +97,7 @@ jobs:
       - name: Check issue #1 interpreted witness
         if: matrix.ghc-version != '9.10'
         run: |
-          output=$(runghc --ghc-arg=-isrc test/harpie-bug-issue1.hs)
+          output=$(runghc --ghc-arg=-isrc test/numhask-array-bug-issue1.hs)
           printf '%s\n' "$output"
           test "$output" = '[1,4]'
 
@@ -107,7 +107,7 @@ jobs:
           reproduced=0
           for run in {1..10}; do
             set +e
-            output=$(runghc --ghc-arg=-isrc test/harpie-bug-issue1.hs 2>&1)
+            output=$(runghc --ghc-arg=-isrc test/numhask-array-bug-issue1.hs 2>&1)
             status=$?
             set -e
             printf 'run %s: exit=%s output=%s\n' "$run" "$status" "$output"

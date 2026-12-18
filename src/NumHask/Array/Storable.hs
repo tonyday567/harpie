@@ -5,12 +5,12 @@
 
 -- | Arrays with shape information and computations at a value-level.
 --
--- This module is a unboxed-vector facade over 'Harpie.Array.Generic'.
-module Harpie.Array.Unboxed
+-- This module is a storable-vector facade over 'NumHask.Array.Generic'.
+module NumHask.Array.Storable
   ( -- * Re-exports from the generic core
-    module Harpie.Array.Generic,
+    module NumHask.Array.Generic,
 
-    -- * Unboxed facade
+    -- * Storable facade
     Array,
     array,
     (><),
@@ -25,8 +25,9 @@ module Harpie.Array.Unboxed
 where
 
 import Data.Bool
-import Data.Vector.Unboxed qualified as VU
-import Harpie.Array.Generic hiding
+import Data.Vector.Storable (Storable)
+import Data.Vector.Storable qualified as VS
+import NumHask.Array.Generic hiding
   ( Array,
     array,
     arrayV,
@@ -36,44 +37,44 @@ import Harpie.Array.Generic hiding
     validate,
     (><),
   )
-import Harpie.Array.Generic qualified as G
-import Harpie.Shape qualified as S
+import NumHask.Array.Generic qualified as G
+import NumHask.Array.Shape qualified as S
 import Prelude hiding (cycle, drop, length, repeat, take, zip, zipWith)
 
-type Array a = G.Array VU.Vector a
+type Array a = G.Array VS.Vector a
 
--- | Conversion to and from a unboxed 'VU.Vector'.
-class (VU.Unbox a) => FromVector t a | t -> a where
-  asVector :: t -> VU.Vector a
-  vectorAs :: VU.Vector a -> t
+-- | Conversion to and from a storable 'VS.Vector'.
+class (Storable a) => FromVector t a | t -> a where
+  asVector :: t -> VS.Vector a
+  vectorAs :: VS.Vector a -> t
 
-instance (VU.Unbox a) => FromVector (VU.Vector a) a where
+instance (Storable a) => FromVector (VS.Vector a) a where
   asVector = id
   vectorAs = id
 
-instance (VU.Unbox a) => FromVector [a] a where
-  asVector = VU.fromList
-  vectorAs = VU.toList
+instance (Storable a) => FromVector [a] a where
+  asVector = VS.fromList
+  vectorAs = VS.toList
 
-instance (VU.Unbox a) => FromVector (Array a) a where
+instance (Storable a) => FromVector (Array a) a where
   asVector (G.UnsafeArray _ _ v) = v
-  vectorAs v = G.unsafeArrayL [VU.length v] v
+  vectorAs v = G.unsafeArrayL [VS.length v] v
 
 -- | Conversion to and from an 'Array'.
-class (VU.Unbox a) => FromArray t a | t -> a where
+class (Storable a) => FromArray t a | t -> a where
   asArray :: t -> Array a
   arrayAs :: Array a -> t
 
-instance (VU.Unbox a) => FromArray (Array a) a where
+instance (Storable a) => FromArray (Array a) a where
   asArray = id
   arrayAs = id
 
-instance (VU.Unbox a) => FromArray [a] a where
-  asArray l = G.unsafeArrayL [S.rankL l] (VU.fromList l)
-  arrayAs (G.UnsafeArray _ _ v) = VU.toList v
+instance (Storable a) => FromArray [a] a where
+  asArray l = G.unsafeArrayL [S.rankL l] (VS.fromList l)
+  arrayAs (G.UnsafeArray _ _ v) = VS.toList v
 
-instance (VU.Unbox a) => FromArray (VU.Vector a) a where
-  asArray v = G.unsafeArrayL [VU.length v] v
+instance (Storable a) => FromArray (VS.Vector a) a where
+  asArray v = G.unsafeArrayL [VS.length v] v
   arrayAs (G.UnsafeArray _ _ v) = v
 
 -- | Construct an array from a shape and a value without any shape validation.
@@ -87,8 +88,8 @@ infixl 4 ><
 (><) = array
 
 -- | Validate the size and shape of an array.
-validate :: (VU.Unbox a) => Array a -> Bool
-validate a = G.size a == VU.length (asVector a)
+validate :: (Storable a) => Array a -> Bool
+validate a = G.size a == VS.length (asVector a)
 
 -- | Construct an Array, checking shape.
 safeArray :: (FromVector t a) => [Int] -> t -> Maybe (Array a)

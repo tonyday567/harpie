@@ -4,15 +4,15 @@
 {-# LANGUAGE ViewPatterns #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
--- | Arrays with type-level shape information, backed by storable vectors.
+-- | Arrays with type-level shape information, backed by unboxed vectors.
 --
--- This module is a facade over 'Harpie.Fixed.Generic' with the backing
--- vector family fixed to 'Data.Vector.Storable.Vector'.
-module Harpie.Fixed.Storable
+-- This module is a facade over 'NumHask.Array.Fixed.Generic' with the backing
+-- vector family fixed to 'Data.Vector.Unboxed.Vector'.
+module NumHask.Array.Fixed.Unboxed
   ( -- * Re-exports from the generic core
-    module Harpie.Fixed.Generic,
+    module NumHask.Array.Fixed.Generic,
 
-    -- * Storable facade
+    -- * Unboxed facade
     Array,
     FromVector (..),
     array,
@@ -27,10 +27,10 @@ where
 
 import Data.Bool (bool)
 import Data.Maybe (fromMaybe)
-import Data.Vector.Storable (Storable)
-import Data.Vector.Storable qualified as VS
+import Data.Vector.Unboxed (Unbox)
+import Data.Vector.Unboxed qualified as VU
 import GHC.TypeNats (KnownNat, SNat, withKnownNat)
-import Harpie.Fixed.Generic hiding
+import NumHask.Array.Fixed.Generic hiding
   ( Array,
     FromVector (..),
     array,
@@ -41,27 +41,27 @@ import Harpie.Fixed.Generic hiding
     vector,
     vector',
   )
-import Harpie.Fixed.Generic qualified as G
-import Harpie.Shape (KnownNats)
+import NumHask.Array.Fixed.Generic qualified as G
+import NumHask.Array.Shape (KnownNats)
 import Prelude hiding (cycle, drop, length, repeat, take, zipWith)
 
--- | A fixed-shape array backed by a storable vector.
-type Array s a = G.Array VS.Vector s a
+-- | A fixed-shape array backed by an unboxed vector.
+type Array s a = G.Array VU.Vector s a
 
--- | Conversion to and from a storable 'VS.Vector'.
-class (Storable a) => FromVector t a | t -> a where
-  asVector :: t -> VS.Vector a
-  vectorAs :: VS.Vector a -> t
+-- | Conversion to and from an unboxed 'VU.Vector'.
+class (Unbox a) => FromVector t a | t -> a where
+  asVector :: t -> VU.Vector a
+  vectorAs :: VU.Vector a -> t
 
-instance (Storable a) => FromVector (VS.Vector a) a where
+instance (Unbox a) => FromVector (VU.Vector a) a where
   asVector = id
   vectorAs = id
 
-instance (Storable a) => FromVector [a] a where
-  asVector = VS.fromList
-  vectorAs = VS.toList
+instance (Unbox a) => FromVector [a] a where
+  asVector = VU.fromList
+  vectorAs = VU.toList
 
-instance (Storable a, KnownNats s) => FromVector (Array s a) a where
+instance (Unbox a, KnownNats s) => FromVector (Array s a) a where
   asVector (G.Array v) = v
   vectorAs v = G.Array v
 
@@ -70,8 +70,8 @@ unsafeArray :: (KnownNats s, FromVector t a) => t -> Array s a
 unsafeArray (asVector -> v) = G.Array v
 
 -- | Validate the size and shape of an array.
-validate :: (KnownNats s, Storable a) => Array s a -> Bool
-validate a = G.size a == VS.length (asVector a)
+validate :: (KnownNats s, Unbox a) => Array s a -> Bool
+validate a = G.size a == VU.length (asVector a)
 
 -- | Construct an Array, checking shape.
 safeArray :: (KnownNats s, FromVector t a) => t -> Maybe (Array s a)
@@ -87,8 +87,8 @@ array v =
 
 -- | Unsafely modify an array vector.
 unsafeModifyVector ::
-  (KnownNats s, KnownNats s', Storable a, Storable b) =>
-  (VS.Vector a -> VS.Vector b) ->
+  (KnownNats s, KnownNats s', Unbox a, Unbox b) =>
+  (VU.Vector a -> VU.Vector b) ->
   Array s a ->
   Array s' b
 unsafeModifyVector f (G.Array v) = G.Array (f v)

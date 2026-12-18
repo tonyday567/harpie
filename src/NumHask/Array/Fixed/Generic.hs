@@ -10,7 +10,7 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
 -- | Arrays with shape information and computations at a type-level.
-module Harpie.Fixed.Generic
+module NumHask.Array.Fixed.Generic
   ( -- * Usage
     -- $usage
 
@@ -202,10 +202,6 @@ import Fcf qualified
 import Fcf.Data.List
 import GHC.Generics
 import GHC.TypeNats
-import Harpie.Array.Generic qualified as A
-import Harpie.Shape hiding (asScalar, asSingleton, concatenate, range, rank, reorder, rerank, rotate, size, squeeze)
-import Harpie.Shape qualified as S
-import Harpie.Sort
 import NumHask.Algebra.Action (AdditiveAction (..), DivisiveAction (..), MultiplicativeAction (..), SubtractiveAction (..))
 import NumHask.Algebra.Additive (Additive (..), Subtractive (..))
 import NumHask.Algebra.Additive qualified as Add
@@ -213,6 +209,10 @@ import NumHask.Algebra.Lattice (JoinSemiLattice (..), MeetSemiLattice (..))
 import NumHask.Algebra.Metric (Epsilon (..))
 import NumHask.Algebra.Multiplicative (Divisive (..), Multiplicative (..))
 import NumHask.Algebra.Multiplicative qualified as Mult
+import NumHask.Array.Generic qualified as A
+import NumHask.Array.Shape hiding (asScalar, asSingleton, concatenate, range, rank, reorder, rerank, rotate, size, squeeze)
+import NumHask.Array.Shape qualified as S
+import NumHask.Array.Sort
 import NumHask.Data.Integral (FromInteger (..))
 import NumHask.Data.Rational (FromRational (..))
 import Prettyprinter hiding (dot, fill)
@@ -228,9 +228,9 @@ import Prelude as P hiding (cycle, drop, fromInteger, fromRational, length, nega
 -- >>> :set -Wno-type-defaults
 -- >>> :set -Wno-name-shadowing
 -- >>> import Prelude hiding (cycle, repeat, take, drop, zipWith, length)
--- >>> import Harpie.Fixed.Generic
--- >>> import Harpie.Shape qualified as S
--- >>> import Harpie.Shape (SNats, Fin (..), Fins (..))
+-- >>> import NumHask.Array.Fixed.Generic
+-- >>> import NumHask.Array.Shape qualified as S
+-- >>> import NumHask.Array.Shape (SNats, Fin (..), Fins (..))
 -- >>> import GHC.TypeNats
 -- >>> import Data.Vector qualified as Vec
 -- >>> import Data.List qualified as List
@@ -245,14 +245,14 @@ import Prelude as P hiding (cycle, drop, fromInteger, fromRational, length, nega
 --
 -- >>> :set -XDataKinds
 --
--- Several names used in @harpie@ conflict with [Prelude](https://hackage.haskell.org/package/base/docs/Prelude.html):
+-- Several names used in @numhask-array@ conflict with [Prelude](https://hackage.haskell.org/package/base/docs/Prelude.html):
 --
 -- >>> import Prelude hiding (cycle, repeat, take, drop, zipWith, length)
 --
--- In general, 'Array' functionality is contained in @Harpie.Fixed@ and shape  functionality is contained in @Harpie.Shape@. These two modules also have name clashes and at least one needs to be qualified:
+-- In general, 'Array' functionality is contained in @NumHask.Array.Fixed@ and shape  functionality is contained in @NumHask.Array.Shape@. These two modules also have name clashes and at least one needs to be qualified:
 --
--- >>> import Harpie.Fixed.Generic as F
--- >>> import Harpie.Shape qualified as S
+-- >>> import NumHask.Array.Fixed.Generic as F
+-- >>> import NumHask.Array.Shape qualified as S
 --
 -- [@prettyprinter@](https://hackage.haskell.org/package/prettyprinter) is used to prettily render arrays to better visualise shape.
 --
@@ -308,7 +308,7 @@ import Prelude as P hiding (cycle, drop, fromInteger, fromRational, length, nega
 --   [16,17,18,19],
 --   [20,21,22,23]]]
 --
--- Conversion to a dynamic, value-level shaped 'Harpie.Array.Array'
+-- Conversion to a dynamic, value-level shaped 'NumHask.Array'
 --
 -- >>> toDynamic a
 -- UnsafeArray [2,3,4] [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]
@@ -598,7 +598,7 @@ toDynamic a@(Array v) = A.arrayV (VU.toList (shape a)) v
 
 -- | Use a dynamic array in a fixed context.
 --
--- >>> import Harpie.Array.Generic qualified as A
+-- >>> import NumHask.Array.Generic qualified as A
 -- >>> with (A.range @Vec.Vector [2,3,4]) show
 -- "[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]"
 --
